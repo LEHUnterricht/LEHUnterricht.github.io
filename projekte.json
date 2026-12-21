@@ -1,0 +1,115 @@
+{
+  "basis": "https://lehunterricht.github.io",
+  "projekte": [
+    {
+      "id": "julikrise",
+      "titel": "Vom Attentat zum Weltkrieg",
+      "untertitel": "Selbstlerneinheit Julikrise 1914",
+      "fach": "Geschichte",
+      "art": "Selbstlerneinheit",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/julikrise.html",
+      "datum": "2026-09-21",
+      "status": "aktiv"
+    },
+    {
+      "id": "pestfolgen",
+      "titel": "Nach dem großen Sterben",
+      "untertitel": "Selbstlerneinheit Folgen der Großen Pest",
+      "fach": "Geschichte",
+      "art": "Selbstlerneinheit",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/pestfolgen.html",
+      "datum": "2026-09-24",
+      "status": "aktiv"
+    },
+    {
+      "id": "krisenbegriff",
+      "titel": "Der Krisenbegriff",
+      "untertitel": "Lernkontrolle (Koselleck & Vierhaus)",
+      "fach": "Geschichte",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/",
+      "datum": "2026-08-20",
+      "status": "aktiv"
+    },
+    {
+      "id": "bo1",
+      "titel": "BO1 Bewegungsbeobachtung",
+      "untertitel": "Version 1.4",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/BO1.html",
+      "datum": "2026-11-04",
+      "status": "aktiv"
+    },
+    {
+      "id": "bo2",
+      "titel": "BO2 Bewegungsbeobachtung",
+      "untertitel": "Version 1.4",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/BO2.html",
+      "datum": "2026-11-04",
+      "status": "aktiv"
+    },
+    {
+      "id": "ph1",
+      "titel": "PH1 Phasierung sportlicher Bewegungen",
+      "untertitel": "Version 1.0",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/P1.html",
+      "datum": "2026-11-18",
+      "status": "aktiv"
+    },
+    {
+      "id": "ph2",
+      "titel": "PH2 Phasierung sportlicher Bewegungen",
+      "untertitel": "Version 1.0",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/P2.html",
+      "datum": "2026-11-18",
+      "status": "aktiv"
+    },
+    {
+      "id": "fuf",
+      "titel": "Fähigkeiten und Fertigkeiten",
+      "untertitel": "Test, Version 1.8",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/Test.html",
+      "datum": "2026-10-07",
+      "status": "aktiv"
+    },
+    {
+      "id": "fuf-test1",
+      "titel": "Test 1 Fertigkeiten",
+      "untertitel": "Version 1.2",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/Test1.html",
+      "datum": "2026-10-09",
+      "status": "aktiv"
+    },
+    {
+      "id": "fuf-test2",
+      "titel": "Test 2 Fertigkeiten",
+      "untertitel": "Version 1.2",
+      "fach": "Sport",
+      "art": "Test",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/Test2.html",
+      "datum": "2026-10-09",
+      "status": "aktiv"
+    },
+    {
+      "id": "english-2077",
+      "titel": "English 2077",
+      "untertitel": "Cyber City",
+      "fach": "Englisch",
+      "art": "Lernspiel",
+      "url": "https://lehunterricht.github.io/LEHGeschichte/Cyberpunk.html",
+      "datum": "2026-11-30",
+      "status": "aktiv"
+    }
+  ]
+}
