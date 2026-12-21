@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>LEH Unterricht – Portal</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --karte: #fff; --text: #1d2330; --leise: #5d6573; --linie: #dfe2e8;
+    --akzent: #1f5f7a;
+    --geschichte: #8a4b2a; --sport: #1f6fb2; --englisch: #6b3fa0; --standard: #3d4a5c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 40px max(20px, env(safe-area-inset-left)); }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .sub { color: var(--leise); margin-top: 2px; }
+  .zahlen { display: flex; gap: 22px; }
+  .zahl b { display: block; font-size: 26px; line-height: 1; color: var(--akzent); }
+  .zahl span { font-size: 13px; color: var(--leise); }
+  .leiste { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .chip { border: 1px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 999px;
+          padding: 9px 16px; font: inherit; font-size: 15px; cursor: pointer; min-height: 44px; }
+  .chip[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+  .suche { flex: 1 1 200px; min-width: 180px; min-height: 44px; border: 1px solid var(--linie); border-radius: 999px;
+           padding: 9px 16px; font: inherit; font-size: 16px; background: var(--karte); }
+  label.archiv { display: flex; align-items: center; gap: 8px; color: var(--leise); font-size: 15px; min-height: 44px; cursor: pointer; }
+  label.archiv input { width: 20px; height: 20px; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px 16px 14px;
+           display: flex; flex-direction: column; gap: 6px; border-top: 5px solid var(--farbe, var(--standard)); }
+  .karte.archiviert { opacity: .6; }
+  .marken { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .fach { color: var(--farbe, var(--standard)); }
+  .art, .arch { color: var(--leise); }
+  .karte h2 { font-size: 19px; margin: 2px 0 0; line-height: 1.25; }
+  .karte .ut { color: var(--leise); font-size: 15px; }
+  .karte .stand { color: var(--leise); font-size: 13px; margin-top: auto; padding-top: 8px; }
+  .aktionen { display: flex; gap: 8px; margin-top: 6px; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
+         border-radius: 10px; border: 1px solid var(--linie); background: #fff; color: var(--text); font: inherit;
+         font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn.primaer { background: var(--farbe, var(--akzent)); border-color: var(--farbe, var(--akzent)); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+  .leer { color: var(--leise); padding: 30px 0; }
+  dialog { border: 0; border-radius: 18px; padding: 22px; width: min(520px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(20,25,35,.55); }
+  dialog img { width: 100%; height: auto; display: block; border: 1px solid var(--linie); border-radius: 10px; }
+  dialog h3 { margin: 0 0 12px; font-size: 20px; }
+  .url { font-size: 14px; color: var(--leise); word-break: break-all; margin: 12px 0; }
+  .dlg-aktionen { display: flex; gap: 8px; flex-wrap: wrap; }
+  .dlg-aktionen .btn { flex: 1 1 140px; }
+  .hinweis { font-size: 14px; color: var(--akzent); min-height: 20px; margin-top: 8px; }
+  footer { margin-top: 34px; font-size: 13px; color: var(--leise); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>LEH Unterricht</h1>
+      <div class="sub">Veröffentlichte Materialien mit Link und QR-Code</div>
+    </div>
+    <div class="zahlen" id="zahlen"></div>
+  </header>
+
+  <div class="leiste" id="leiste">
+    <input class="suche" id="suche" type="search" placeholder="Suchen …" aria-label="Projekte durchsuchen">
+    <label class="archiv"><input type="checkbox" id="archiv"> Archiv anzeigen</label>
+  </div>
+
+  <main class="raster" id="raster"></main>
+  <footer>Stand der Übersicht: <span id="stand"></span></footer>
+</div>
+
+<dialog id="dlg">
+  <h3 id="dlg-titel"></h3>
+  <img id="dlg-qr" alt="QR-Code">
+  <div class="url" id="dlg-url"></div>
+  <div class="dlg-aktionen">
+    <a class="btn primaer" id="dlg-download" download>QR-Code laden</a>
+    <button class="btn" id="dlg-kopieren" type="button">Link kopieren</button>
+    <button class="btn" id="dlg-zu" type="button">Schließen</button>
+  </div>
+  <div class="hinweis" id="dlg-hinweis"></div>
+</dialog>
+
+<script>
+(function () {
+  var FARBEN = { "Geschichte": "var(--geschichte)", "Sport": "var(--sport)", "Englisch": "var(--englisch)" };
+  var ICON_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
+  var ICON_AUF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>';
+  var alle = [], fachFilter = "Alle";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function datum(iso) { if (!iso) return ""; var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+
+  function zeichnen() {
+    var q = $("suche").value.trim().toLowerCase();
+    var archiv = $("archiv").checked;
+    var liste = alle.filter(function (e) {
+      if (!archiv && e.status === "archiviert") return false;
+      if (fachFilter !== "Alle" && e.fach !== fachFilter) return false;
+      if (q && (e.titel + " " + (e.untertitel || "") + " " + e.fach + " " + (e.art || "")).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return (b.datum || "").localeCompare(a.datum || ""); });
+
+    $("raster").innerHTML = liste.length ? liste.map(function (e) {
+      var farbe = FARBEN[e.fach] || "var(--standard)";
+      return '<article class="karte' + (e.status === "archiviert" ? " archiviert" : "") + '" style="--farbe:' + farbe + '">' +
+        '<div class="marken"><span class="fach">' + esc(e.fach) + '</span>' +
+        (e.art ? '<span class="art">· ' + esc(e.art) + '</span>' : "") +
+        (e.status === "archiviert" ? '<span class="arch">· Archiv</span>' : "") + '</div>' +
+        '<h2>' + esc(e.titel) + '</h2>' +
+        (e.untertitel ? '<div class="ut">' + esc(e.untertitel) + '</div>' : "") +
+        '<div class="stand">Stand ' + datum(e.datum) + '</div>' +
+        '<div class="aktionen"><a class="btn primaer" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + ICON_AUF + 'Öffnen</a>' +
+        '<button class="btn" type="button" data-qr="' + esc(e.id) + '">' + ICON_QR + 'QR-Code</button></div>' +
+        '</article>';
+    }).join("") : '<div class="leer">Keine Projekte gefunden.</div>';
+  }
+
+  function chips() {
+    var faecher = ["Alle"];
+    alle.forEach(function (e) { if (faecher.indexOf(e.fach) < 0) faecher.push(e.fach); });
+    var html = faecher.map(function (f) {
+      return '<button class="chip" type="button" data-fach="' + esc(f) + '" aria-pressed="' + (f === fachFilter) + '">' + esc(f) + '</button>';
+    }).join("");
+    $("leiste").querySelectorAll(".chip").forEach(function (c) { c.remove(); });
+    $("leiste").insertAdjacentHTML("afterbegin", html);
+  }
+
+  function zahlen() {
+    var aktiv = alle.filter(function (e) { return e.status !== "archiviert"; });
+    var f = {}; aktiv.forEach(function (e) { f[e.fach] = 1; });
+    var neu = alle.reduce(function (m, e) { return (e.datum || "") > m ? e.datum : m; }, "");
+    $("zahlen").innerHTML =
+      '<div class="zahl"><b>' + aktiv.length + '</b><span>aktiv</span></div>' +
+      '<div class="zahl"><b>' + Object.keys(f).length + '</b><span>Fächer</span></div>' +
+      '<div class="zahl"><b>' + datum(neu).slice(0, 6) + '</b><span>zuletzt</span></div>';
+    $("stand").textContent = datum(neu);
+  }
+
+  function qrZeigen(id) {
+    var e = alle.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    $("dlg-titel").textContent = e.titel;
+    $("dlg-qr").src = "qr/" + e.id + ".png";
+    $("dlg-download").href = "qr/" + e.id + ".png";
+    $("dlg-download").setAttribute("download", "QR_" + e.id + ".png");
+    $("dlg-url").textContent = e.url;
+    $("dlg-hinweis").textContent = "";
+    $("dlg").showModal();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-fach],[data-qr]");
+    if (!t) return;
+    if (t.dataset.fach) { fachFilter = t.dataset.fach; chips(); zeichnen(); }
+    else qrZeigen(t.dataset.qr);
+  });
+  $("suche").addEventListener("input", zeichnen);
+  $("archiv").addEventListener("change", zeichnen);
+  $("dlg-zu").addEventListener("click", function () { $("dlg").close(); });
+  $("dlg").addEventListener("click", function (ev) { if (ev.target === $("dlg")) $("dlg").close(); });
+  $("dlg-kopieren").addEventListener("click", function () {
+    var url = $("dlg-url").textContent;
+    var ok = function () { $("dlg-hinweis").textContent = "Link kopiert."; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function () { $("dlg-hinweis").textContent = url; });
+    else $("dlg-hinweis").textContent = url;
+  });
+
+  fetch("projekte.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    alle = d.projekte || []; chips(); zahlen(); zeichnen();
+  }).catch(function () { $("raster").innerHTML = '<div class="leer">Übersicht konnte nicht geladen werden.</div>'; });
+})();
+</script>
+</body>
+</html>
